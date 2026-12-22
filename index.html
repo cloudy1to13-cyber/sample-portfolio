@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#ffffff" />
+<title>최연우 | 서울여자대학교 사이버보안전공</title>
+<meta name="description" content="안전한 시스템을 고민하고 직접 코드로 구현하며 배우는 서울여자대학교 정보보호학부 사이버보안전공 2학년 최연우의 자기소개 페이지입니다." />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f7f6f4;
+    --ink: #1c1b1a;
+    --muted: #6b6864;
+    --line: #ebe8e4;
+    --orange: #f26b1d;
+    --orange-soft: #fff1e8;
+    --radius: 20px;
+    --header-h: 68px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+  body {
+    margin: 0;
+    font-family: "Pretendard", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 16px;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    height: var(--header-h);
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo { font-weight: 800; font-size: 18px; text-decoration: none; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+  .logo-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); }
+  .menu { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .menu a {
+    display: block; padding: 8px 14px; border-radius: 999px;
+    text-decoration: none; font-size: 15px; font-weight: 500; color: var(--muted);
+    transition: color .2s, background .2s;
+  }
+  .menu a:hover { color: var(--ink); background: var(--surface); }
+  .menu a.active { color: var(--orange); background: var(--orange-soft); font-weight: 700; }
+  .menu-toggle {
+    display: none; width: 44px; height: 44px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--bg); cursor: pointer;
+    align-items: center; justify-content: center;
+  }
+  .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after {
+    display: block; width: 18px; height: 2px; background: var(--ink); border-radius: 2px; position: relative; transition: transform .2s, background .2s;
+  }
+  .menu-toggle span::before, .menu-toggle span::after { content: ""; position: absolute; left: 0; }
+  .menu-toggle span::before { top: -6px; }
+  .menu-toggle span::after { top: 6px; }
+  .menu-toggle[aria-expanded="true"] span { background: transparent; }
+  .menu-toggle[aria-expanded="true"] span::before { transform: translateY(6px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span::after { transform: translateY(-6px) rotate(-45deg); }
+
+  /* Sections */
+  section { padding: 96px 0; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 700; color: var(--orange); letter-spacing: .08em; text-transform: uppercase;
+    margin: 0 0 12px;
+  }
+  .eyebrow::before { content: ""; width: 18px; height: 2px; background: var(--orange); }
+  h2 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; letter-spacing: -0.03em; margin: 0 0 12px; text-wrap: balance; }
+  .lead { color: var(--muted); margin: 0 0 48px; max-width: 560px; text-wrap: pretty; }
+
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 32px;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px -20px rgba(28,27,26,.25); border-color: #f6c9ab; }
+
+  /* Hero */
+  #hero { padding: 88px 0 96px; }
+  .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px; background: var(--orange-soft); color: var(--orange);
+    font-size: 14px; font-weight: 600; margin-bottom: 24px;
+  }
+  .badge .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); animation: pulse 1.8s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .3 } }
+  h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.2; letter-spacing: -0.04em; margin: 0 0 20px; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--orange); }
+  .hero-desc { font-size: 18px; color: var(--muted); max-width: 520px; margin: 0 0 36px; text-wrap: pretty; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 50px; padding: 0 24px; border-radius: 14px;
+    font: inherit; font-weight: 700; font-size: 16px; text-decoration: none; cursor: pointer;
+    border: 1px solid transparent; transition: background .2s, transform .15s, border-color .2s;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-primary { background: var(--orange); color: #fff; }
+  .btn-primary:hover { background: #db5a10; }
+  .btn-ghost { background: var(--bg); color: var(--ink); border-color: var(--line); }
+  .btn-ghost:hover { border-color: var(--ink); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+  .profile { background: var(--surface); border: none; }
+  .profile-top { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+  .avatar {
+    width: 64px; height: 64px; border-radius: 18px; background: var(--orange); color: #fff;
+    display: grid; place-items: center; font-weight: 800; font-size: 24px; flex-shrink: 0;
+  }
+  .profile-name { font-weight: 800; font-size: 20px; }
+  .profile-sub { color: var(--muted); font-size: 14px; }
+  .facts { margin: 0; display: grid; gap: 14px; }
+  .facts div { display: grid; grid-template-columns: 84px 1fr; gap: 12px; font-size: 15px; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; font-weight: 600; }
+
+  /* Interests */
+  #interests { background: var(--surface); }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .icon-box {
+    width: 52px; height: 52px; border-radius: 14px; background: var(--orange-soft); color: var(--orange);
+    display: grid; place-items: center; margin-bottom: 24px;
+  }
+  .icon-box svg { width: 24px; height: 24px; }
+  .card h3 { font-size: 20px; letter-spacing: -0.02em; margin: 0 0 10px; }
+  .card p { color: var(--muted); margin: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding: 0; list-style: none; }
+  .tags li { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 8px; background: var(--surface); color: var(--ink); }
+  #interests .tags li { background: var(--surface); }
+
+  /* Projects */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .project { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+  .project-head {
+    background: var(--orange-soft); padding: 28px 32px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+  }
+  .project-num { font-size: 13px; font-weight: 700; color: var(--orange); }
+  .project-period { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .project-body { padding: 28px 32px 32px; display: flex; flex-direction: column; flex: 1; }
+  .project-body h3 { font-size: 22px; }
+  .meta { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; font-size: 15px; }
+  .meta li { display: grid; grid-template-columns: 56px 1fr; gap: 8px; }
+  .meta strong { color: var(--ink); font-weight: 700; }
+  .meta span { color: var(--muted); }
+  .result {
+    margin-top: 20px; padding: 14px 16px; border-radius: 12px; background: var(--surface);
+    font-size: 15px; font-weight: 600;
+  }
+  .result b { color: var(--orange); }
+  .project-links { display: flex; gap: 10px; margin-top: auto; padding-top: 24px; flex-wrap: wrap; }
+  .project-links .btn { min-height: 44px; padding: 0 18px; font-size: 15px; border-radius: 12px; }
+
+  .project-body > p { margin-top: 4px; }
+  .meta li { grid-template-columns: 64px 1fr; }
+
+  /* Skills */
+  #skills { background: var(--surface); }
+  .skill-label { font-size: 13px; font-weight: 700; color: var(--orange); letter-spacing: .06em; text-transform: uppercase; margin: 0 0 6px; }
+  #skills .card h3 { margin-bottom: 0; }
+  .skill-tags { margin-top: 20px; }
+  .skill-tags li { font-size: 15px; padding: 8px 14px; border-radius: 10px; background: var(--orange-soft); color: var(--ink); }
+
+  /* Contact */
+  #contact { padding-bottom: 120px; }
+  .contact-card {
+    background: var(--ink); color: #fff; border-radius: 28px; padding: 56px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+  }
+  .contact-card > * { min-width: 0; }
+  .contact-card h2 { color: #fff; }
+  .contact-card .lead { color: #b9b5b0; margin-bottom: 0; }
+  .contact-card .eyebrow { color: #ff9a5c; }
+  .contact-card .eyebrow::before { background: #ff9a5c; }
+  .links { display: grid; gap: 12px; }
+  .link-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 18px 20px; border-radius: 16px; background: #2a2826; text-decoration: none; color: #fff;
+    border: 1px solid #3a3734; transition: border-color .2s, background .2s;
+    font: inherit; width: 100%; cursor: pointer; text-align: left;
+  }
+  .link-item:hover { border-color: var(--orange); background: #322f2c; }
+  .link-label { display: flex; flex-direction: column; min-width: 0; }
+  .link-label small { color: #b9b5b0; font-size: 13px; }
+  .link-label span { font-weight: 700; overflow-wrap: anywhere; }
+  .link-arrow { color: #ff9a5c; flex-shrink: 0; font-weight: 700; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px);
+    background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 15px; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 50;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .hero-grid, .contact-card { grid-template-columns: minmax(0, 1fr); }
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .contact-card { padding: 32px 18px; border-radius: 24px; }
+    .link-item { padding: 16px; }
+  }
+  @media (max-width: 720px) {
+    section { padding: 72px 0; }
+    #hero { padding: 48px 0 72px; }
+    .menu-toggle { display: inline-flex; }
+    .menu {
+      position: absolute; top: var(--header-h); left: 0; right: 0;
+      flex-direction: column; gap: 4px; padding: 12px 20px 20px;
+      background: var(--bg); border-bottom: 1px solid var(--line);
+      box-shadow: 0 16px 24px -16px rgba(0,0,0,.15);
+      display: none;
+    }
+    .menu.open { display: flex; }
+    .menu a { padding: 14px 16px; border-radius: 12px; font-size: 16px; }
+    .card { padding: 24px; }
+    .project-head, .project-body { padding-left: 24px; padding-right: 24px; }
+    .hero-desc { font-size: 17px; }
+    .btns .btn { flex: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .badge .pulse { animation: none; }
+  }
+</style>
+</head>
+<body>
+<a href="#hero" class="sr-only">본문으로 바로가기</a>
+
+<header>
+  <nav class="wrap nav" aria-label="주요 메뉴">
+    <a href="#hero" class="logo" data-nav><span class="logo-dot" aria-hidden="true"></span>최연우</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기">
+      <span aria-hidden="true"></span>
+    </button>
+    <ul class="menu" id="menu">
+      <li><a href="#hero" data-nav>소개</a></li>
+      <li><a href="#interests" data-nav>관심사</a></li>
+      <li><a href="#projects" data-nav>프로젝트</a></li>
+      <li><a href="#skills" data-nav>기술</a></li>
+      <li><a href="#contact" data-nav>연락하기</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section id="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <p class="badge"><span class="pulse" aria-hidden="true"></span>정보보호학부 사이버보안전공 2학년</p>
+        <h1 id="hero-title">안전한 시스템을 고민하고,<br />직접 <em>코드로</em> 구현하며<br />배우는 최연우입니다</h1>
+        <p class="hero-desc">
+          사이버보안을 전공하며 이론에만 머무르지 않고, 실제로 동작하는 프로그램을 만들어 보며 보안의 원리를 익히고 있습니다.
+        </p>
+        <div class="btns">
+          <a href="#projects" class="btn btn-primary" data-nav>프로젝트 보기 <span aria-hidden="true">→</span></a>
+          <a href="#contact" class="btn btn-ghost" data-nav>연락하기</a>
+        </div>
+      </div>
+
+      <aside class="card profile reveal" aria-label="프로필 요약">
+        <div class="profile-top">
+          <div class="avatar" aria-hidden="true">연</div>
+          <div>
+            <div class="profile-name">최연우</div>
+            <div class="profile-sub">Cyber Security · Mobile Dev</div>
+          </div>
+        </div>
+        <dl class="facts">
+          <div><dt>학교</dt><dd>서울여자대학교</dd></div>
+          <div><dt>전공</dt><dd>정보보호학부 사이버보안전공 2학년</dd></div>
+          <div><dt>주요 언어</dt><dd>C, C++, Java, Python</dd></div>
+          <div><dt>환경 · 도구</dt><dd>Linux, Git, Notion</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Interests -->
+  <section id="interests" aria-labelledby="interests-title">
+    <div class="wrap">
+      <p class="eyebrow">Interests</p>
+      <h2 id="interests-title">관심 분야</h2>
+      <p class="lead">웹·앱 개발부터 리눅스 환경 관리, Python을 활용한 보안 자동화까지 폭넓게 경험하며 탄탄한 기본기를 다지는 중입니다.</p>
+
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3>#사이버보안</h3>
+          <p>보안 이론을 실제로 동작하는 프로그램으로 옮겨 보며 원리를 익힙니다. Python으로 보안 작업을 자동화하는 데 관심이 많아요.</p>
+          <ul class="tags"><li>피싱 탐지</li><li>보안 자동화</li><li>Python</li></ul>
+        </article>
+        <article class="card reveal">
+          <div class="icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+          </div>
+          <h3>#모바일개발</h3>
+          <p>사용자가 직접 손에 쥐고 쓰는 앱을 만드는 일이 즐겁습니다. Android 앱으로 탐색부터 구매까지의 흐름을 구현해 봤어요.</p>
+          <ul class="tags"><li>Android</li><li>Java</li><li>XML</li></ul>
+        </article>
+        <article class="card reveal">
+          <div class="icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M8 11h6M11 8v6"/></svg>
+          </div>
+          <h3>#문제해결</h3>
+          <p>문제를 작게 나누고 원인을 찾아 정리하는 과정을 좋아합니다. 리눅스 환경 관리와 팀 발표에서도 이 습관을 살리고 있어요.</p>
+          <ul class="tags"><li>Linux</li><li>자료 조사</li><li>발표</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <p class="eyebrow">Projects</p>
+      <h2 id="projects-title">프로젝트 &amp; 활동</h2>
+      <p class="lead">보안, 모바일, 시스템 프로그래밍, 팀 발표까지 직접 구현하고 정리해 본 경험입니다.</p>
+
+      <div class="grid-2">
+        <article class="card project reveal">
+          <div class="project-head">
+            <span class="project-num">PROJECT 1</span>
+            <span class="project-period">보안 · 자동화</span>
+          </div>
+          <div class="project-body">
+            <h3>Python 기반 피싱 웹사이트 감지 프로그램</h3>
+            <p>악성·피싱 URL의 특징을 분석해 위험 여부를 판별하는 코드를 구현했습니다.</p>
+            <ul class="meta">
+              <li><strong>기술</strong><span>Python</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card project reveal">
+          <div class="project-head">
+            <span class="project-num">PROJECT 2</span>
+            <span class="project-period">모바일 앱</span>
+          </div>
+          <div class="project-body">
+            <h3>도서 쇼핑몰 Android 앱</h3>
+            <p>도서 탐색과 구매 흐름을 담은 모바일 쇼핑몰 애플리케이션을 개발했습니다.</p>
+            <ul class="meta">
+              <li><strong>기술</strong><span>Java, XML</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card project reveal">
+          <div class="project-head">
+            <span class="project-num">PROJECT 3</span>
+            <span class="project-period">시스템 프로그래밍</span>
+          </div>
+          <div class="project-body">
+            <h3>리눅스 기반 도서관 대여 관리 프로그램</h3>
+            <p>리눅스 환경에서 도서 대출·반납과 데이터를 관리하는 프로그램을 구현했습니다.</p>
+            <ul class="meta">
+              <li><strong>기술</strong><span>Linux</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card project reveal">
+          <div class="project-head">
+            <span class="project-num">ACTIVITY</span>
+            <span class="project-period">팀 프로젝트</span>
+          </div>
+          <div class="project-body">
+            <h3>보안 이슈 발표 팀 프로젝트</h3>
+            <p>최신·주요 보안 이슈의 원인과 대응 방안을 조사해 팀원들과 정리하고, 핵심 내용을 전달하는 발표를 진행했습니다.</p>
+            <ul class="meta">
+              <li><strong>역할</strong><span>자료 조사 및 발표 담당</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <p class="eyebrow">Skills</p>
+      <h2 id="skills-title">기술 및 역량</h2>
+      <p class="lead">프로젝트에서 직접 사용해 본 언어와 환경, 협업 도구입니다.</p>
+
+      <div class="grid-3">
+        <article class="card reveal">
+          <p class="skill-label">Language &amp; Markup</p>
+          <h3>언어 · 마크업</h3>
+          <ul class="tags skill-tags"><li>C</li><li>C++</li><li>Java</li><li>Python</li><li>XML</li><li>HTML</li></ul>
+        </article>
+        <article class="card reveal">
+          <p class="skill-label">OS / Environment</p>
+          <h3>운영체제 · 환경</h3>
+          <ul class="tags skill-tags"><li>Linux</li></ul>
+        </article>
+        <article class="card reveal">
+          <p class="skill-label">Collaboration Tools</p>
+          <h3>협업 도구</h3>
+          <ul class="tags skill-tags"><li>Git</li><li>Notion</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">연락처 및 링크</h2>
+          <p class="lead">선배님의 조언도, 실무자분의 피드백도 큰 배움이 됩니다. 편하게 연락 주세요.</p>
+        </div>
+        <div class="links">
+          <a class="link-item" href="mailto:yeonwoo.choi@example.com">
+            <span class="link-label"><small>Email</small><span>yeonwoo.choi@example.com</span></span>
+            <span class="link-arrow" aria-hidden="true">↗</span>
+          </a>
+          <button class="link-item" type="button" id="copy-email" data-email="yeonwoo.choi@example.com">
+            <span class="link-label"><small>이메일 주소 복사</small><span>클릭하면 클립보드에 복사돼요</span></span>
+            <span class="link-arrow" aria-hidden="true">⧉</span>
+          </button>
+          <a class="link-item" href="https://example.com/yeonwoo-sec" target="_blank" rel="noopener noreferrer">
+            <span class="link-label"><small>GitHub</small><span>github.com/yeonwoo-sec</span></span>
+            <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only">(새 탭)</span>
+          </a>
+          <a class="link-item" href="https://example.com/notion/yeonwoo" target="_blank" rel="noopener noreferrer">
+            <span class="link-label"><small>Notion</small><span>최연우 포트폴리오 노트</span></span>
+            <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only">(새 탭)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 최연우 · 연락처와 링크는 예시 주소입니다.</span>
+    <a href="#hero" data-nav>맨 위로 ↑</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const header = document.querySelector('header');
+  const menu = document.getElementById('menu');
+  const toggle = document.querySelector('.menu-toggle');
+  const menuLinks = [...menu.querySelectorAll('a')];
+  const sections = [...document.querySelectorAll('main section')];
+
+  function closeMenu() {
+    menu.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', '메뉴 열기');
+  }
+
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+  });
+
+  // Anchor scrolling is done in JS so it works reliably inside sandboxed iframes.
+  document.querySelectorAll('[data-nav]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const id = link.getAttribute('href').slice(1);
+      const target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      closeMenu();
+      const top = target.getBoundingClientRect().top + window.scrollY - header.offsetHeight - 8;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: id === 'hero' ? 0 : top, behavior: reduce ? 'auto' : 'smooth' });
+      setActive(id);
+      target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    });
+  });
+
+  function setActive(id) {
+    menuLinks.forEach((a) => {
+      const on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('active', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+
+  function updateActiveOnScroll() {
+    const offset = header.offsetHeight + window.innerHeight * 0.3;
+    let current = sections[0].id;
+    for (const s of sections) {
+      if (s.getBoundingClientRect().top - offset <= 0) current = s.id;
+    }
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = sections[sections.length - 1].id;
+    setActive(current);
+  }
+  window.addEventListener('scroll', updateActiveOnScroll, { passive: true });
+  updateActiveOnScroll();
+
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  document.getElementById('copy-email').addEventListener('click', async (e) => {
+    const email = e.currentTarget.dataset.email;
+    try {
+      await navigator.clipboard.writeText(email);
+      showToast('이메일 주소를 복사했어요: ' + email);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = email;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      showToast(ok ? '이메일 주소를 복사했어요: ' + email : '복사가 막혀 있어요. 주소: ' + email);
+    }
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i % 3) * 80 + 'ms';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
